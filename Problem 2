@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+
+bool validMountainArray(int arr[], int n);
+
+static int a[10005];
+
+int main() {
+    int n;
+    cin >> n;
+    for (int* p = a; p != a + n; p++) cin >> *p;
+    cout << (validMountainArray(a, n) ? "true" : "false") << endl;
+    return 0;
+}
+
+bool validMountainArray(int arr[], int n) {
+    int* end = arr + n;
+    int* l = arr;
+    int* r = arr + n - 1;
+    while (l + 1 < end && *l < *(l + 1)) l++;
+    while (r > arr && *(r - 1) > *r) r--;
+    return l == r && l != arr && l != end - 1;
+}
